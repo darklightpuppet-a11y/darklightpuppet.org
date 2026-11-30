@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-reveal]").forEach(b=>b.addEventListener("click",()=>{const g=b.closest("[data-gate]");g.querySelector(".gated").hidden=false;b.remove();g.querySelector(".gatewarn").classList.add("open")}));
