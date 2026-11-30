@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://darklightpuppet.org/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/Altharian-Regular.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
 <nav class="top"><a class="brand" href="index.html">DARK<span>A Stryder Trilogy</span></a><div class="links"><a href="index.html" aria-current=page>Home</a><a href="universe.html">The Universe</a><a href="books/krasis.html">Books</a><a href="author.html">Author</a></div></nav>
@@ -24,6 +25,7 @@
     <a class="btn" href="universe.html">Enter the universe</a>
   </div>
   <p class="fine">Complete trilogy · all three books out now on Amazon</p>
+  <p class="mailnote"><a href="#signup">Get the free newsletter →</a></p>
  </div>
  <a class="hero-cover" href="books/krasis.html"><img src="img/b1_cover.jpg" width="600" height="984" alt="Krasis, Book One cover"></a>
 </header>
@@ -57,6 +59,56 @@
   </article>
 </section>
 
+<section id="signup" class="signal rise" aria-labelledby="sigh">
+  <p class="kicker">Free newsletter</p>
+  <h2 id="sigh">Signal from the Wards</h2>
+  <p class="pitchline">New releases, sales and behind-the-scenes lore from the Stryder universe, straight to your inbox. No spam. Unsubscribe any time.</p>
+  <ul class="perks"><li>New book news first</li><li>Sales &amp; free days</li><li>Lore from the vaults</li></ul>
+  <div data-signup>
+    <form class="sigform" action="/api/subscribe" method="post">
+      <label class="vh" for="nje">Email</label><input id="nje" name="email" type="email" required placeholder="you@email.com">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit">Join the signal</button>
+    </form>
+  </div>
+  <p class="fine">You'll get one email to confirm. Your address is only used for this newsletter. <a href="privacy.html">Privacy</a></p>
+</section>
+
+<section id="tongue" class="tongue rise" aria-labelledby="vth">
+  <p class="kicker">The old tongue</p>
+  <h2 class="vtitle" id="vth"><span data-vw="VAELITH" data-lat="VAELITH" data-say="VAY-lith" data-en="the race, and the language"></span><small>VAELITH · said VAY-lith</small></h2>
+  <p class="lede">Vaelith is the language of the Vaelith, the ancient race whose blood thinned into the great houses. It is the language the Arks are built on. Each of the 26 Altharian glyphs stands for one sound. <b>Hover or tap any glyph to read it.</b></p>
+  <div class="vgrid">
+    <div class="panel" id="forge">
+      <h3>Your name in Altharian</h3>
+      <p>Type a name. Spoken Vaelith carries a faint second voice that separates as emotion rises. Slide the echo.</p>
+      <label class="vh" for="fname">Your name</label>
+      <input id="fname" maxlength="24" placeholder="Type your name" autocomplete="off" spellcheck="false">
+      <div id="fout" role="img"></div>
+      <p id="flat" aria-hidden="true"></p>
+      <div class="echoctl"><label for="flevel">Echo</label><input id="flevel" type="range" min="1" max="6" value="2"><output id="flevelname" for="flevel"></output></div>
+      <div class="forgebtns"><button class="btn primary" type="button" id="fsave">Save as image</button><a class="btn" href="vaelith.html">Learn the glyphs →</a></div>
+    </div>
+    <div class="panel" id="core">
+      <h3>The band on Hope's core</h3>
+      <div class="ring"></div>
+      <blockquote>Around the rim of the housing ran a band where other marks had been cut once, a long line of them, curling and close. Every one of them had been gouged out of the metal and was gone. All but the very last few. Those were small and whole, and the violet light ran over them, and he could not read them at all.<cite>— Krasis, Ch. 1</cite></blockquote>
+    </div>
+  </div>
+  <h3 class="sec" style="margin-top:2.6rem">First words</h3>
+  <div class="words">
+    <span class="word" data-vw="SOVREL" data-lat="SOVREL" data-say="SOH-vrel" data-en="hope; literally &quot;that which remains&quot;"><span class="w">SOVREL</span><span class="m">hope</span></span>
+    <span class="word" data-vw="THAL" data-lat="THAL" data-say="thahl" data-en="to stand"><span class="w">THAL</span><span class="m">to stand</span></span>
+    <span class="word" data-vw="VOL" data-lat="VOL" data-say="vohl" data-en="to stay"><span class="w">VOL</span><span class="m">to stay</span></span>
+    <span class="word" data-vw="SOV" data-lat="SOV" data-say="sohv" data-en="to be, to remain"><span class="w">SOV</span><span class="m">to remain</span></span>
+    <span class="word" data-vw="KOR" data-lat="KOR" data-say="kohr" data-en="to make, to shape"><span class="w">KOR</span><span class="m">to make</span></span>
+    <span class="word" data-vw="KETH" data-lat="KETH" data-say="keth" data-en="the one, a person"><span class="w">KETH</span><span class="m">the one</span></span>
+    <span class="word" data-vw="DVAE" data-lat="DVAE" data-say="dvay" data-en="two"><span class="w">DVAE</span><span class="m">two</span></span>
+    <span class="word" data-vw="MEN" data-lat="MEN" data-say="men" data-en="beside, side by side"><span class="w">MEN</span><span class="m">side by side</span></span>
+  </div>
+  <p class="src"><a href="vaelith.html">Build your own words, and see all 26 glyphs →</a></p>
+</section>
+
 <section class="portal">
   <h2 class="sec">Enter the universe</h2>
   <p class="lede">One place to click into any part of the story. Everything here is spoiler-safe for new readers unless it says otherwise.</p>
@@ -65,6 +117,7 @@
     <a class="tile" href="characters.html"><b>Characters</b><span>The ward kids, the Star Sisters, and the people hunting them.</span></a>
     <a class="tile" href="world.html"><b>The World</b><span>Lucretia, Star Haven, the circuit and the Great Houses.</span></a>
     <a class="tile" href="machines.html"><b>Stryders &amp; Arks</b><span>The machines, and what makes an Ark different.</span></a>
+    <a class="tile" href="vaelith.html"><b>Vaelith</b><span>The old tongue. Write your name in Altharian glyphs.</span></a>
   </div>
 </section>
 
@@ -74,12 +127,7 @@
   <blockquote>"Don't watch his swords. Watch his weight. He can hide his mind, but he can't hide his feet."<cite>— Krasis, Ch. 3</cite></blockquote>
 </section>
 
-<section id="signup" class="signup">
-  <h2>Signal from the Wards</h2>
-  <p>New releases, sales and behind-the-scenes lore. No spam. Unsubscribe any time.</p>
-  <!-- BREVO_FORM: replaced with the Brevo signup form once the account exists -->
-  <p class="soon">Signup opens soon.</p>
-</section>
+
 
 <section class="warn">
   <h2 class="sec">Before you dive in</h2>

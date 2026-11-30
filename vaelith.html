@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaelith, the old tongue — DARK: A Stryder Trilogy</title>
+<meta name="description" content="Write your name in Altharian glyphs and build words in Vaelith, the invented language of DARK: A Stryder Trilogy. Spoiler-safe.">
+<meta property="og:title" content="Vaelith, the old tongue — DARK: A Stryder Trilogy">
+<meta property="og:description" content="Write your name in Altharian glyphs and build words in Vaelith, the invented language of DARK: A Stryder Trilogy.">
+<meta property="og:image" content="https://darklightpuppet.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/Altharian-Regular.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<nav class="top"><a class="brand" href="index.html">DARK<span>A Stryder Trilogy</span></a><div class="links"><a href="index.html">Home</a><a href="universe.html" aria-current=page>The Universe</a><a href="books/krasis.html">Books</a><a href="author.html">Author</a></div></nav>
+
+<header class="pagehead tongue">
+  <p class="kicker">The old tongue <span class="tag s0">Safe</span></p>
+  <h1 class="vtitle h1s"><span data-vw="VAELITH" data-lat="VAELITH" data-say="VAY-lith" data-en="the race, and the language"></span><small>VAELITH · said VAY-lith</small></h1>
+  <p class="lede">Vaelith is the language of the Vaelith, the ancient race whose blood thinned into the great houses. It is fully invented. It is the language the Arks are built on: their technology, their cores and their channels all run on it. It survives in ruins, on the walls of vaults and halls, and in inscriptions on ancient Arks.</p>
+  <p class="lede"><b>Hover or tap any glyph to read it.</b></p>
+</header>
+<main class="tongue">
+
+<section class="vgrid" aria-label="Try it">
+  <div class="panel" id="forge">
+    <h3>Your name in Altharian</h3>
+    <p>Each of the 26 Altharian glyphs stands for one sound. Type a name, then slide the echo: spoken Vaelith carries a faint second voice that separates as emotion rises.</p>
+    <label class="vh" for="fname">Your name</label>
+    <input id="fname" maxlength="24" placeholder="Type your name" autocomplete="off" spellcheck="false">
+    <div id="fout" role="img"></div>
+    <p id="flat" aria-hidden="true"></p>
+    <div class="echoctl"><label for="flevel">Echo</label><input id="flevel" type="range" min="1" max="6" value="2"><output id="flevelname" for="flevel"></output></div>
+    <div class="forgebtns"><button class="btn primary" type="button" id="fsave">Save as image</button></div>
+  </div>
+
+  <div class="panel" id="builder">
+    <h3>Build a word</h3>
+    <p>A verb is a root plus an ending that shows who is doing it. NA- on the front means not. KA at the end makes a question.</p>
+    <div class="row"><span>Action</span>
+      <button type="button" data-k="root" data-v="THAL">THAL<small>stand</small></button>
+      <button type="button" data-k="root" data-v="VOL">VOL<small>stay</small></button>
+      <button type="button" data-k="root" data-v="KOR">KOR<small>make</small></button>
+      <button type="button" data-k="root" data-v="SOV">SOV<small>remain</small></button>
+    </div>
+    <div class="row"><span>Who</span>
+      <button type="button" data-k="who" data-v="A">-A<small>I</small></button>
+      <button type="button" data-k="who" data-v="E">-E<small>you</small></button>
+      <button type="button" data-k="who" data-v="O">-O<small>he, she, it</small></button>
+      <button type="button" data-k="who" data-v="I">-I<small>we</small></button>
+      <button type="button" data-k="who" data-v="U">-U<small>they</small></button>
+    </div>
+    <div class="row"><span>Twist it</span>
+      <button type="button" data-k="neg">NA-<small>not</small></button>
+      <button type="button" data-k="ask">KA<small>question</small></button>
+    </div>
+    <div id="bout" aria-hidden="true"></div>
+    <div class="bres" aria-live="polite"><p id="blat"></p><p id="bsay"></p><p id="ben"></p></div>
+  </div>
+</section>
+
+<section aria-labelledby="wh">
+  <h2 class="sec" id="wh" style="margin-top:3rem">The word list so far</h2>
+  <div class="words">
+    <span class="word" data-vw="SOVREL" data-lat="SOVREL" data-say="SOH-vrel" data-en="hope; literally &quot;that which remains&quot;"><span class="w">SOVREL</span><span class="m">hope</span></span>
+    <span class="word" data-vw="SOV" data-lat="SOV" data-say="sohv" data-en="to be, to remain"><span class="w">SOV</span><span class="m">to be, to remain</span></span>
+    <span class="word" data-vw="REL" data-lat="REL" data-say="rel" data-en="that, who, which"><span class="w">REL</span><span class="m">that, who, which</span></span>
+    <span class="word" data-vw="VOL" data-lat="VOL" data-say="vohl" data-en="to stay"><span class="w">VOL</span><span class="m">to stay</span></span>
+    <span class="word" data-vw="THAL" data-lat="THAL" data-say="thahl" data-en="to stand"><span class="w">THAL</span><span class="m">to stand</span></span>
+    <span class="word" data-vw="KOR" data-lat="KOR" data-say="kohr" data-en="to make, to shape"><span class="w">KOR</span><span class="m">to make, to shape</span></span>
+    <span class="word" data-vw="KETH" data-lat="KETH" data-say="keth" data-en="the one, a person"><span class="w">KETH</span><span class="m">the one, a person</span></span>
+    <span class="word" data-vw="YA" data-lat="YA" data-say="yah" data-en="I, me (formal style)"><span class="w">YA</span><span class="m">I, me (formal)</span></span>
+    <span class="word" data-vw="UL" data-lat="UL" data-say="ool" data-en="for, on behalf of"><span class="w">UL</span><span class="m">for</span></span>
+    <span class="word" data-vw="DVAE" data-lat="DVAE" data-say="dvay" data-en="two"><span class="w">DVAE</span><span class="m">two</span></span>
+    <span class="word" data-vw="MEN" data-lat="MEN" data-say="men" data-en="beside, side by side"><span class="w">MEN</span><span class="m">side by side</span></span>
+    <span class="word" data-vw="NA" data-lat="NA-" data-say="nah" data-en="not (on the front of a word)"><span class="w">NA-</span><span class="m">not</span></span>
+    <span class="word" data-vw="KA" data-lat="KA" data-say="kah" data-en="question marker (at the end)"><span class="w">KA</span><span class="m">question</span></span>
+    <span class="word" data-vw="VAELITH" data-lat="VAELITH" data-say="VAY-lith" data-en="the race and the language"><span class="w">VAELITH</span><span class="m">the race and the language</span></span>
+  </div>
+  <p class="src">SOV (remain) + REL = SOVREL, that which remains: hope.</p>
+</section>
+
+<section aria-labelledby="kh">
+  <h2 class="sec" id="kh" style="margin-top:3rem">The 26 glyphs</h2>
+  <p class="lede">One glyph, one sound. Stress always falls on the first syllable. TH, SH and AE ("ay") are single sounds. Open vowels and resonant sounds (L, M, N, R, V, H) carry the second voice most strongly. Hard stops stay cleaner.</p>
+  <div id="abc"></div>
+</section>
+
+<section id="signup" class="signal rise" aria-labelledby="sigh" style="margin-top:4rem">
+  <p class="kicker">Free newsletter</p>
+  <h2 id="sigh">Signal from the Wards</h2>
+  <p class="pitchline">New releases, sales and behind-the-scenes lore from the Stryder universe, straight to your inbox. No spam. Unsubscribe any time.</p>
+  <ul class="perks"><li>New book news first</li><li>Sales &amp; free days</li><li>Lore from the vaults</li></ul>
+  <div data-signup>
+    <form class="sigform" action="/api/subscribe" method="post">
+      <label class="vh" for="nje">Email</label><input id="nje" name="email" type="email" required placeholder="you@email.com">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit">Join the signal</button>
+    </form>
+  </div>
+  <p class="fine">You'll get one email to confirm. <a href="privacy.html">Privacy</a></p>
+</section>
+</main>
+<footer>
+  <p><a href="universe.html">The Universe</a> · <a href="books/krasis.html">Books</a> · <a href="author.html">Author</a> · <a href="privacy.html">Privacy</a></p>
+  <p>© 2026 Christopher J. Kozicki. All rights reserved. Fan works live on fan spaces, not here: this site is canon only.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
