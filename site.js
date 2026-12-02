@@ -16,7 +16,7 @@
     });
   });
 
-  /* 2. Altharian sound chart (Vaelith Language Foundation v2.1, section 3) */
+  /* 2. Vaelith sound chart (Vaelith Language Foundation v2.1, section 3) */
   var SOUND = {
     A: "ah", B: "b", C: "k with a puff of air", D: "d", E: "eh", F: "f", G: "g (as in go)", H: "h",
     I: "ee", J: "zh (as in vision)", K: "k", L: "l", M: "m", N: "n", O: "oh", P: "p",
@@ -155,7 +155,7 @@
     var e = m.querySelector("input[type=email]"); if (e) e.focus();
   }
 
-  /* 5. name forge: your name in Altharian glyphs, with the echo slider */
+  /* 5. name forge: your name in Vaelith glyphs, with the echo slider */
   var forge = $("#forge");
   var LEVELS = ["", "Whisper", "Calm", "Heightened", "Strong feeling", "Raised voice", "Yell"];
   if (forge) {
@@ -178,7 +178,7 @@
       });
       out.style.setProperty("--n", Math.max(5, Math.max.apply(null, name.split(" ").map(function (w) { return w.length; }))));
       lat.textContent = name;
-      out.setAttribute("aria-label", name + " written in Altharian glyphs");
+      out.setAttribute("aria-label", name + " written in Vaelith glyphs");
     };
     var setLevel = function () { var v = +lvl.value; forge.style.setProperty("--e", v); lvlName.textContent = LEVELS[v]; };
     inp.addEventListener("input", render); lvl.addEventListener("input", setLevel);
@@ -186,7 +186,7 @@
     $("#fsave", forge).addEventListener("click", function () { savePNG(lat.textContent, +lvl.value); });
   }
   function savePNG(name, level) {
-    var font = '"Altharian"';
+    var font = '"Vaelith"';
     (document.fonts ? document.fonts.load("100px " + font) : Promise.resolve()).then(function () {
       var W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
       var x = c.getContext("2d");
@@ -208,12 +208,12 @@
       x.fillText(name, W / 2, cy); x.shadowBlur = 0;
       x.fillStyle = "#e6e3dc"; x.font = "bold 46px Georgia, serif"; x.fillText(name, W / 2, H / 2 + 120);
       x.fillStyle = "#9a978f"; x.font = "22px Arial Narrow, Arial, sans-serif";
-      x.fillText("MY NAME IN ALTHARIAN GLYPHS", W / 2, 54);
+      x.fillText("MY NAME IN VAELITH GLYPHS", W / 2, 54);
       x.fillStyle = "#c8382c"; x.fillText("DARK: A STRYDER TRILOGY  ·  DARKLIGHTPUPPET.ORG", W / 2, H - 44);
       c.toBlob(function (blob) {
-        var file = new File([blob], name.toLowerCase().replace(/\s+/g, "-") + "-altharian.png", { type: "image/png" });
+        var file = new File([blob], name.toLowerCase().replace(/\s+/g, "-") + "-vaelith.png", { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android/i.test(navigator.userAgent)) {
-          navigator.share({ files: [file], title: name + " in Altharian", text: "My name in Altharian glyphs. darklightpuppet.org" }).catch(function () {});
+          navigator.share({ files: [file], title: name + " in Vaelith", text: "My name in Vaelith glyphs. darklightpuppet.org" }).catch(function () {});
           return;
         }
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name;

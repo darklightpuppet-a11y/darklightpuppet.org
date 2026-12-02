@@ -117,11 +117,11 @@ html,body{overflow-x:hidden}
 .hero>*,main>*,.books>*,.bp>*{min-width:0}
 video,img{max-width:100%}
 
-/* ===== Vaelith / Altharian ===== */
-@font-face{font-family:"Altharian";src:url("fonts/Altharian-Regular.ttf") format("truetype");font-display:swap}
+/* ===== Vaelith ===== */
+@font-face{font-family:"Vaelith";src:url("fonts/Altharian-Regular.ttf") format("truetype");font-display:swap}
 :root{--v:#a77bff;--v2:#d9c8ff;--vglow:rgba(143,91,255,.55)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.vx{--e:2;font-family:"Altharian",serif;font-weight:400;letter-spacing:.06em;text-transform:none;position:relative;display:inline-block;color:var(--v2);text-shadow:0 0 14px var(--vglow);line-height:1.1}
+.vx{--e:2;font-family:"Vaelith",serif;font-weight:400;letter-spacing:.06em;text-transform:none;position:relative;display:inline-block;color:var(--v2);text-shadow:0 0 14px var(--vglow);line-height:1.1}
 .vx::before,.vx::after{content:attr(data-g);position:absolute;left:0;top:0;pointer-events:none;color:var(--v);white-space:pre}
 .vx::before{opacity:calc(.08 + var(--e) * .06);transform:translate(calc(var(--e) * 1.4px),calc(var(--e) * -1.1px));filter:blur(calc(var(--e) * .25px));animation:echoA 3.2s ease-in-out infinite}
 .vx::after{opacity:calc(var(--e) * .045);transform:translate(calc(var(--e) * -1.8px),calc(var(--e) * 1.3px)) skewX(calc(var(--e) * -1deg));filter:blur(calc(var(--e) * .35px));animation:echoB 4.1s ease-in-out infinite}
@@ -139,7 +139,7 @@ video,img{max-width:100%}
 /* ===== signup: the big one ===== */
 .signal{position:relative;margin:1rem 0 4rem;padding:3.2rem clamp(1.4rem,5vw,3.6rem);border:0;background:linear-gradient(160deg,#17121f,#121318 55%,#1a0f10);isolation:isolate;overflow:hidden}
 .signal::before{content:"";position:absolute;inset:0;padding:2px;background:linear-gradient(120deg,var(--accent),#7b4fd6,var(--accent),#7b4fd6);background-size:300% 300%;animation:edge 8s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1}
-.signal::after{content:"SOVREL VOLEN THAL KETH KOR";font-family:"Altharian";position:absolute;right:-2rem;bottom:-1.2rem;font-size:clamp(4rem,12vw,9rem);color:rgba(167,123,255,.07);white-space:nowrap;z-index:-1;pointer-events:none}
+.signal::after{content:"SOVREL VOLEN THAL KETH KOR";font-family:"Vaelith";position:absolute;right:-2rem;bottom:-1.2rem;font-size:clamp(4rem,12vw,9rem);color:rgba(167,123,255,.07);white-space:nowrap;z-index:-1;pointer-events:none}
 @keyframes edge{to{background-position:300% 0}}
 .signal .kicker{color:var(--v)}
 .signal h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:.2rem 0 1rem}
@@ -207,7 +207,7 @@ footer{padding-bottom:7rem}
 #core{display:flex;flex-direction:column;align-items:center;text-align:center}
 #core .ring{position:relative;width:min(100%,340px);aspect-ratio:1}
 #core svg{width:100%;height:100%;overflow:visible}
-#core .mark{font:26px "Altharian";text-anchor:middle;dominant-baseline:middle}
+#core .mark{font:26px "Vaelith";text-anchor:middle;dominant-baseline:middle}
 #core .mark.gone{fill:#3b3946}
 #core .mark.live{fill:var(--v2);filter:blur(1.8px) drop-shadow(0 0 6px #8f5bff);animation:flick 3s ease-in-out infinite}
 #core .gouge{stroke:#0b0c0f;stroke-width:4;stroke-linecap:round}

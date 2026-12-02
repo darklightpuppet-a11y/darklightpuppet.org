@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaelith Cipher — The Stryder Trilogy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Altharian-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Vaelith";src:url("fonts/Altharian-Regular.ttf") format("truetype");font-display:block}
+.vg{font-family:"Vaelith";font-weight:400;text-transform:none;color:#d9c8ff;text-shadow:0 0 14px rgba(143,91,255,.55);line-height:1.1}
+:root{--fg:#e8e6e1;--muted:#9e9991;--accent:#c471ed;--border:#5c5450;--card:#1a1514;--highlight:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Playfair Display',Georgia,serif;background:radial-gradient(circle at 50% 0%,#2a2225 0%,#0d0b0a 60%,#000000 100%);color:var(--fg);min-height:100vh;line-height:1.6;padding:0 16px 60px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0 16px;opacity:0.85}
+nav a{font-size:14px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+main{max-width:840px;margin:0 auto;padding:24px 0}
+header{margin-bottom:48px;text-align:center}
+header h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,5vw,42px);letter-spacing:0.25em;margin-bottom:8px;color:#fff}
+header p{color:var(--muted);font-size:14px;letter-spacing:0.18em;text-transform:uppercase;max-width:520px;margin:0 auto}
+.section{margin:56px 0;padding:28px 20px;border:1px solid var(--border);border-radius:8px;background:linear-gradient(180deg,rgba(26,21,20,0.95),rgba(13,11,10,0.98));box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.section h2{font-family:'Cinzel',Georgia,serif;font-size:24px;letter-spacing:0.18em;margin-bottom:20px;color:#fff;border-bottom:1px solid var(--border);padding-bottom:12px}
+.section h3{font-size:16px;color:var(--muted);margin:20px 0 10px;font-weight:400;letter-spacing:0.08em;text-transform:uppercase}
+.alphabet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:16px 0}
+.char{display:flex;flex-direction:column;align-items:center;padding:12px;border:1px solid var(--border);border-radius:6px;background:rgba(92,84,80,0.15);transition:all 0.2s ease}
+.char:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,113,237,0.15)}
+.char .glyph{font-size:40px;margin-bottom:6px;min-height:48px;display:flex;align-items:center}
+.char .sound{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase}
+.char .info{font-size:9px;color:#6b635f;margin-top:4px;max-width:100%}
+.word-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.word-card{padding:14px;background:rgba(92,84,80,0.12);border-radius:6px;border-left:3px solid var(--accent);transition:all 0.2s}
+.word-card:hover{background:rgba(92,84,80,0.2);transform:translateX(4px)}
+.word-card .vaelith{font-size:30px;margin-bottom:2px;letter-spacing:.06em}
+.word-card .latin{font-size:12px;letter-spacing:.2em;color:#fff;margin-bottom:4px}
+.word-card .translation{font-size:12px;color:var(--muted)}
+.word-card .note{font-size:10px;color:#6b635f;margin-top:6px;font-style:italic}
+.grammar-box{background:linear-gradient(135deg,rgba(255,107,107,0.08),rgba(196,113,237,0.06));border:1px solid rgba(255,107,107,0.2);border-radius:8px;padding:18px;margin:16px 0}
+.grammar-box h4{font-size:14px;letter-spacing:0.12em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+.grammar-box ul{list-style:none;font-size:13px;color:var(--muted)}
+.grammar-box li{margin:6px 0;padding-left:14px;position:relative}
+.grammar-box li::before{content:"•";color:var(--accent);position:absolute;left:0}
+.cta{margin-top:48px;text-align:center}
+.cta button{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;font-size:16px;background:linear-gradient(135deg,#c471ed,#a855f7);border:none;border-radius:50px;color:#fff;cursor:pointer;box-shadow:0 10px 40px rgba(168,85,247,0.4);transition:all 0.3s ease;font-family:'Cinzel',Georgia,serif;letter-spacing:0.08em;text-transform:uppercase}
+.cta button:hover{transform:translateY(-3px);box-shadow:0 16px 60px rgba(168,85,247,0.5)}
+.cta button svg{width:20px;height:20px}
+.print-btn{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:all 0.3s;z-index:100;font-size:20px}
+.print-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media print{body{background:#fff;color:#000!important;box-shadow:none} .section{border-color:#333;margin-bottom:24px} .print-btn,.cta{display:none}}
+@media (max-width:640px){.alphabet-grid{grid-template-columns:repeat(4,1fr)} .word-list{grid-template-columns:1fr} nav{flex-direction:column;gap:12px} header h1{font-size:24px}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;color:var(--muted);margin:8px 0}
+.tbl td,.tbl th{padding:6px 8px;border-bottom:1px solid rgba(92,84,80,.4);text-align:left}
+.tbl th{color:#fff;font-weight:400;letter-spacing:.08em}
+.grammar-box p{font-size:13px;color:var(--muted);margin:6px 0}
+.lore p{margin:0 0 12px}
+</style>
+</head>
+<body>
+<nav>
+<a href="index.html">Home</a>
+<a href="universe.html">The Universe</a>
+<a href="vaelith.html">Vaelith</a>
+<a href="books/krasis.html">Books</a>
+<a href="author.html">Author</a>
+</nav>
+<main>
+<header>
+<h1>Vaelith Cipher</h1>
+<p>A reader's key to the old tongue. Match each glyph to its letter, then say the letters with the sounds shown, and you can read any Vaelith inscription aloud.</p>
+</header>
+
+<section class="section">
+<h2>The Glyphs</h2>
+<p class="muted" style="font-size:12px;color:var(--muted);margin-bottom:16px">Vaelith is written in the 26 Altharian glyphs, and each glyph stands for one sound. Because every word is spelled exactly as it is said, the glyphs line up one-to-one with our 26 letters. That is all the "cipher" is: a reader's shortcut, not a separate writing system. Swap glyph for letter, then use the sound under it. Two pairs are single sounds written with two glyphs: TH (as in <em>thin</em>) and SH (as in <em>shine</em>). AE is said "ay," as in <em>day</em>.</p>
+<div class="alphabet-grid" id="alphabet"></div>
+</section>
+
+<section class="section">
+<h2>Words So Far</h2>
+<p class="muted" style="font-size:12px;color:var(--muted);margin-bottom:16px">Every Vaelith word known so far. Stress always falls on the first syllable.</p>
+<div class="word-list" id="words"></div>
+</section>
+
+<section class="section">
+<h2>Grammar Basics</h2>
+<div class="grammar-box">
+<h4>Word Order</h4>
+<p>The same as English: who, then the action, then the rest. <strong>THALI UL SOVREL</strong> = we stand for hope.</p>
+</div>
+<div class="grammar-box">
+<h4>Verbs: Root + Ending</h4>
+<p>A verb is a root (THAL stand, VOL stay, SOV be or remain, KOR make) plus an ending that shows who is doing it. The endings are not words on their own.</p>
+<table class="tbl">
+<tr><th>Ending</th><th>Means</th><th>Example</th></tr>
+<tr><td>-A</td><td>I</td><td>THALA (THAH-lah) = I stand</td></tr>
+<tr><td>-E</td><td>you</td><td>THALE (THAH-leh) = you stand</td></tr>
+<tr><td>-O</td><td>he, she, it</td><td>THALO (THAH-loh) = she stands</td></tr>
+<tr><td>-I</td><td>we</td><td>THALI (THAH-lee) = we stand</td></tr>
+<tr><td>-U</td><td>they</td><td>THALU (THAH-loo) = they stand</td></tr>
+<tr><td>-EN</td><td>past tense, anyone</td><td>THALEN = stood · VOLEN (VOH-lehn) = stayed</td></tr>
+<tr><td>-ESH</td><td>was done to it</td><td>KORESH (KOH-resh) = made, meant</td></tr>
+</table>
+</div>
+<div class="grammar-box">
+<h4>The Old Formal Style</h4>
+<p>Inscriptions and rites use a separate word for who (YA = I) followed by the bare root, with no ending: <strong>YA SOV</strong> = I am. Everyday speech uses the endings. That is why the Olympus wall reads YA SOV and not SOVA.</p>
+</div>
+<div class="grammar-box">
+<h4>Not, Questions, Plurals, "That Which"</h4>
+<ul>
+<li>Not: <em>NA-</em> goes on the front of the word. NATHALI (NAH-thah-lee) = we do not stand. NASOVREL = without hope.</li>
+<li>Questions: <em>KA</em> goes at the end. THALE KA? (THAH-leh kah) = do you stand?</li>
+<li>Plurals: <em>-RI</em> goes on the end. KETHRI (KETH-ree) = the ones.</li>
+<li>That which: a verb root + <em>REL</em> makes a noun. SOV (remain) + REL = <strong>SOVREL</strong>, "that which remains": hope. SOVREL is a noun, never a verb. THAL + REL = THALREL, "that which stands": a guardian.</li>
+</ul>
+</div>
+<div class="grammar-box">
+<h4>Phrases From the Books</h4>
+<ul>
+<li><span class="vg" style="font-size:20px">THALI UL SOVREL</span> <strong>THALI UL SOVREL</strong> (THAH-lee ool SOH-vrel) = We stand for hope. The oath.</li>
+<li><span class="vg" style="font-size:20px">YA SOV KETH REL VOLEN</span> <strong>YA SOV KETH REL VOLEN</strong> = I am the one who stayed. Old formal style: YA (I) · SOV (am) · KETH (the one) · REL (who) · VOLEN (stayed). The Olympus wall.</li>
+<li><span class="vg" style="font-size:20px">DVAE KORESH MEN SOVREL</span> <strong>DVAE KORESH MEN SOVREL</strong> = Two that were meant to lie side by side. Literally "two, made to remain side by side." The Mars vault wall.</li>
+<li><span class="vg" style="font-size:20px">THALE KA</span> <strong>THALE KA?</strong> = Do you stand?</li>
+<li><span class="vg" style="font-size:20px">NATHALI</span> <strong>NATHALI</strong> = We do not stand.</li>
+</ul>
+</div>
+</section>
+
+<section class="section lore">
+<h2>Where Vaelith Comes From</h2>
+<p>Vaelith is the language of the Vaelith, the ancient race whose blood thinned into the great houses. It is the language the Arks are built on: their technology, their cores and their channels all run on it.</p>
+<p>It survives in ruins, on the walls of vaults and halls, and in inscriptions on ancient Arks. To ordinary people and scholars it is a dead language, studied in fragments, and the houses study it to unlock what the old civilization left behind.</p>
+<p>When it is spoken, Vaelith carries a faint second voice, an echo just behind the first. <a href="vaelith.html">Hear how the echo works and write your name in the glyphs →</a></p>
+</section>
+
+<section class="cta">
+<p style="margin-bottom:16px;font-size:14px;color:var(--muted)">Join the Signal, the free newsletter: new releases, sales and lore from the vaults.</p>
+<form id="cta-form" style="display:inline" action="/api/subscribe" method="POST">
+<input type="email" name="email" placeholder="Your email address" required style="padding:14px 18px;border:1px solid var(--border);border-radius:50px;background:rgba(26,21,20,0.9);color:#fff;font-size:14px;width:280px">
+<input type="text" name="firstname" placeholder="First name (optional)" maxlength="60" style="padding:14px 18px;border:1px solid var(--border);border-radius:50px;background:rgba(26,21,20,0.9);color:#fff;font-size:14px;width:160px;margin-right:8px">
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<input type="hidden" name="t">
+<button type="submit">Subscribe →</button>
+</form>
+<p style="margin-top:12px;font-size:12px;color:var(--muted)">You'll get one email to confirm. <a href="privacy.html">Privacy</a></p>
+</section>
+</main>
+
+<button class="print-btn" onclick="window.print()" title="Print or save as PDF">🖨️</button>
+
+<script>
+// Sound chart: Vaelith Language Foundation v2.1, section 3
+const SOUND = {
+  A:'ah', B:'b', C:'k + puff', D:'d', E:'eh', F:'f', G:'g (go)', H:'h', I:'ee', J:'zh (vision)', K:'k', L:'l', M:'m',
+  N:'n', O:'oh', P:'p', Q:'throat k', R:'tapped r', S:'s', T:'t', U:'oo', V:'v', W:'w', X:'ch (loch)', Y:'y / uh', Z:'z'
+};
+
+// Word list: Foundation v2.1, sections 5-6
+const WORDS = [
+  { vaelith:'SOVREL', say:'SOH-vrel', trans:'hope', note:'Literally "that which remains": SOV + REL. A noun. The oath word.' },
+  { vaelith:'SOV', say:'sohv', trans:'to be, to remain', note:'Verb root' },
+  { vaelith:'REL', say:'rel', trans:'that, who, which', note:'After a verb root it makes a noun: "that which does it"' },
+  { vaelith:'VOL', say:'vohl', trans:'to stay', note:'Verb root' },
+  { vaelith:'VOLEN', say:'VOH-lehn', trans:'stayed', note:'VOL + -EN, the past-tense ending' },
+  { vaelith:'THAL', say:'thahl', trans:'to stand', note:'Verb root. THALI = we stand' },
+  { vaelith:'KOR', say:'kohr', trans:'to make, to shape', note:'Verb root' },
+  { vaelith:'KORESH', say:'KOH-resh', trans:'made, meant', note:'KOR + -ESH, "was done to it"' },
+  { vaelith:'KETH', say:'keth', trans:'the one, a person', note:'KETHRI = the ones' },
+  { vaelith:'YA', say:'yah', trans:'I, me', note:'Old formal style only, used with a bare root: YA SOV = I am' },
+  { vaelith:'UL', say:'ool', trans:'for, on behalf of', note:'THALI UL SOVREL = we stand for hope' },
+  { vaelith:'DVAE', say:'dvay', trans:'two', note:'AE is said "ay"' },
+  { vaelith:'MEN', say:'men', trans:'beside, side by side', note:'DVAE KORESH MEN SOVREL' },
+  { vaelith:'NA-', say:'nah', trans:'not', note:'Goes on the front of a word: NATHALI' },
+  { vaelith:'KA', say:'kah', trans:'question marker', note:'Goes at the end: THALE KA?' },
+  { vaelith:'VAELITH', say:'VAY-lith', trans:'the race and the language', note:'' }
+];
+
+const alphabetGrid = document.getElementById('alphabet');
+Object.keys(SOUND).forEach(ch => {
+  const el = document.createElement('div');
+  el.className = 'char';
+  el.innerHTML = `<div class="glyph vg" aria-hidden="true">${ch}</div><div class="sound">${ch} · ${SOUND[ch]}</div>`;
+  el.setAttribute('aria-label', 'Vaelith glyph ' + ch + ', said ' + SOUND[ch]);
+  alphabetGrid.appendChild(el);
+});
+
+const wordsList = document.getElementById('words');
+WORDS.forEach(w => {
+  const el = document.createElement('div');
+  el.className = 'word-card';
+  el.innerHTML = `<div class="vaelith vg" aria-hidden="true">${w.vaelith.replace('-', '')}</div>
+    <div class="latin">${w.vaelith} · ${w.say}</div>
+    <div class="translation">${w.trans}</div>
+    ${w.note ? `<div class="note">${w.note}</div>` : ''}`;
+  wordsList.appendChild(el);
+});
+
+// Newsletter signup (same /api/subscribe endpoint as the rest of the site)
+const form = document.getElementById('cta-form');
+form.querySelector('input[name="t"]').value = Date.now();
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(this));
+  const btn = this.querySelector('button'); btn.disabled = true;
+  let msg = this.parentNode.querySelector('.cta-msg');
+  if (!msg) {
+    msg = document.createElement('div'); msg.className = 'cta-msg'; msg.setAttribute('role', 'status');
+    msg.style.cssText = 'margin-top:16px;padding:14px 18px;background:#1a1514;border:1px solid #c471ed;border-radius:8px;color:#fff;font-size:14px;text-align:center';
+    this.insertAdjacentElement('afterend', msg);
+  }
+  try {
+    const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await res.json().catch(() => ({ ok: false }));
+    if (j.ok) {
+      msg.innerHTML = '<b>Check your inbox.</b> One click in the email from news@darklightpuppet.org confirms it.';
+      try { localStorage.setItem('sig', 'sent'); } catch (_) {}
+      this.reset();
+    } else {
+      msg.textContent = j.code === 'bad_email' ? "That email address doesn't look right. Try again?" : 'Something went wrong on our end. Please try again in a minute.';
+    }
+  } catch (err) {
+    msg.textContent = "Couldn't reach the server. Check your connection and try again.";
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
